@@ -1,0 +1,86 @@
+📄 Static IP Assignment Using nmtui
+🧰 Prerequisites
+A Linux system with nmtui installed (commonly available on RHEL, CentOS, Rocky Linux, Fedora, etc.)
+
+Root or sudo access
+# sudo -i
+
+📌 Step 1: Launch nmtui
+Open a terminal and run:
+# sudo nmtui
+
+📌 Step 2: Edit the Network Connection
+Select Edit a connection
+
+Choose your network interface (e.g., Wired connection 1, eth0, or enp0s3)
+
+Press Enter
+
+📌 Step 3: Configure Static IP
+In the edit screen:
+
+IPv4 Configuration:
+Set Method to Manual
+
+Choose <Show> to display input fields
+
+Under Addresses, enter:
+
+php-template
+Copy
+Edit
+<STATIC_IP>/<PREFIX> <GATEWAY>
+Example:
+
+Copy
+Edit
+192.168.1.100/24 192.168.1.1
+Static IP: 192.168.1.100
+
+Netmask: /24 (means 255.255.255.0)
+
+Gateway: 192.168.1.1
+
+DNS Servers:
+
+Copy
+Edit
+8.8.8.8, 1.1.1.1
+Optional: Set IPv6 Configuration to Ignore if not used
+
+📌 Step 4: Save and Apply
+Select OK to save the configuration
+
+Back on the main menu, select Activate a connection
+
+Deactivate and re-activate your network interface to apply changes
+
+📌 Step 5: Verify Static IP
+After exiting nmtui, check IP settings:
+
+bash
+Copy
+Edit
+ip a
+or
+
+bash
+Copy
+Edit
+nmcli device show <interface-name>
+✅ Example
+If you want:
+
+Static IP: 192.168.10.50
+
+Netmask: 255.255.255.0 (/24)
+
+Gateway: 192.168.10.1
+
+DNS: 8.8.8.8, 1.1.1.1
+
+Then under addresses enter:
+
+Copy
+Edit
+192.168.10.50/24 192.168.10.1
